@@ -1,0 +1,41 @@
+from django.urls import path
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+from . import analytics, promotions, staff, staff2, uploads, views
+
+urlpatterns = [
+    path("auth/token/", TokenObtainPairView.as_view()),
+    path("auth/token/refresh/", TokenRefreshView.as_view()),
+    path("auth/me/", views.me),
+    path("admin/login/", staff.staff_login),
+    path("admin/overview/", staff.overview),
+    path("admin/campaigns/", staff.campaigns),
+    path("admin/campaigns/<int:pk>/publish/", staff.campaign_publish),
+    path("admin/leads/", staff.leads),
+    path("admin/leads/<int:pk>/", staff.lead_update),
+    path("admin/leads/<int:pk>/record-sale/", staff.lead_record_sale),
+    path("admin/orders/", staff.orders),
+    path("admin/orders/<int:pk>/", staff.order_update),
+    path("admin/orders/<int:pk>/mark-paid/", staff.order_mark_paid),
+    path("admin/orders/<int:pk>/cancel/", staff2.order_cancel),
+    path("admin/products/", staff2.products),
+    path("admin/products/<int:pk>/", staff2.product_update),
+    path("admin/products/<int:pk>/image/", uploads.product_image),
+    path("admin/products/<int:pk>/gallery/", uploads.gallery_add),
+    path("admin/products/<int:pk>/gallery/<int:gid>/", uploads.gallery_delete),
+    path("admin/resellers/", staff2.resellers),
+    path("admin/resellers/<int:pk>/", staff2.reseller_update),
+    path("admin/resellers/<int:pk>/decide/", staff2.reseller_decide),
+    path("admin/resellers/<int:pk>/settle/", staff2.reseller_settle),
+    path("admin/reports/", staff2.reports),
+    path("admin/reports/export/", staff2.reports_export),
+    path("admin/staff/", staff2.staff_users),
+    path("admin/staff/<int:pk>/", staff2.staff_update),
+    path("admin/staff/<int:pk>/reset-password/", staff2.staff_reset_password),
+    path("admin/audit/", staff2.audit_list),
+    path("admin/trend/", analytics.trend),
+    path("admin/channels/", analytics.channels),
+    path("admin/reports/trend/", analytics.report_trend),
+    path("admin/promotions/", promotions.promotions),
+    path("admin/promotions/<int:pk>/", promotions.promotion_detail),
+]

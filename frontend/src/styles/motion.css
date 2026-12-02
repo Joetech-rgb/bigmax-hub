@@ -1,0 +1,64 @@
+/* BigMax Hub: Apple-grade GPU-only motion (v2.0 spec 3.3) */
+.btn-apple-tactile {
+  transition: transform 120ms var(--ease-apple-out), background-color 160ms ease, box-shadow 160ms ease;
+  will-change: transform;
+}
+.btn-apple-tactile:active { transform: scale(0.97); }
+
+@keyframes applePillDrop {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-attribution-pill { animation: applePillDrop 200ms var(--ease-apple-out) forwards; }
+
+.card-apple-lift {
+  transition: transform 220ms var(--ease-apple-out), box-shadow 220ms var(--ease-apple-out);
+  will-change: transform;
+}
+.card-apple-lift:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 12px 28px -8px rgba(19, 33, 46, 0.14);
+}
+.card-apple-lift .card-media-zoom { transition: transform 220ms var(--ease-apple-out); }
+.card-apple-lift:hover .card-media-zoom { transform: scale(1.03); }
+
+@keyframes drawerSlideIn {
+  from { transform: translate3d(100%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.animate-cart-drawer { animation: drawerSlideIn 260ms var(--ease-ios-sheet) forwards; }
+
+@keyframes modalApplePop {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.animate-apple-modal { animation: modalApplePop 220ms var(--ease-ios-sheet) forwards; }
+
+@keyframes leadBeaconPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(1.25); }
+}
+.animate-untouched-lead { animation: leadBeaconPulse 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sheetUp {
+  from { transform: translate3d(0, 100%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.animate-sheet { animation: sheetUp 260ms var(--ease-ios-sheet) forwards; }
+@media (min-width: 768px) {
+  .animate-sheet { animation-name: drawerSlideIn; }
+}
+
+@keyframes drawerLeft {
+  from { transform: translate3d(-100%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.animate-drawer-left { animation: drawerLeft 260ms var(--ease-ios-sheet) forwards; }

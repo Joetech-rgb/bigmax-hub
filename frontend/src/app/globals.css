@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "../styles/motion.css";
+
+:root {
+  --surface-navy: #111111;
+  --accent-gold: #F7B71E;
+  --hero-studio: #E5E8EC;
+  --brand-blue: #111111;
+  --brand-navy: #111111;
+  --whatsapp-green: #16A34A;
+  --bg-canvas: #F3F4F6;
+  --bg-card: #FFFFFF;
+  --text-ink: #111111;
+  --border-light: #E5E7EB;
+  --ease-apple-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ios-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-navy: var(--surface-navy);
+  --color-gold: var(--accent-gold);
+  --color-studio: var(--hero-studio);
+  --color-cobalt: var(--brand-blue);
+  --color-cobalt-deep: var(--brand-navy);
+  --color-wa: var(--whatsapp-green);
+  --color-canvas: var(--bg-canvas);
+  --color-card: var(--bg-card);
+  --color-ink: var(--text-ink);
+  --color-line: var(--border-light);
+  --color-sky: #E5E7EB;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-card);
+  color: var(--text-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.price {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+table, input, select, textarea { font-variant-numeric: tabular-nums; }
+.portal-canvas { background: var(--bg-canvas); }
+.touch-48 { min-height: 48px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #111111;
+  caret-color: #111111;
+}
